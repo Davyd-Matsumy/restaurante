@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-scale, initial-scale=1.0">
+  <title>Pimenta Beer | Pratos Nordestinos</title>
+
+  <!-- Fonte manuscrita -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+  <!-- Icones -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- CSS externo -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Particles.js -->
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+</head>
+<body>
+
+  <div class="animated-bg"></div>
+  <div id="particles-js"></div>
+
+  <!-- NAV -->
+  <header class="menu">
+    <nav class="nav">
+      <div class="logo">
+        <h1><i class="fa-solid fa-utensils"></i> Pimenta Beer</h1>
+      </div>
+      <ul class="nav-links">
+        <li><a class="active" href="#inicio"><i class="fa-solid fa-house"></i> Início</a></li>
+        <li><a href="#pratos"><i class="fa-solid fa-bowl-food"></i> Pratos</a></li>
+      </ul>
+      <div class="auth-buttons">
+        <button id="signin-btn">Entrar</button>
+        <button class="signup" id="signup-btn">Cadastrar</button>
+      </div>
+      <div class="menu-toggle" id="menu-toggle"><i class="bx bx-menu"></i></div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="inicio" class="hero">
+    <div class="content">
+      <div class="content-left">
+        <h2>Descubra os sabores do <span>Nordeste</span></h2>
+        <p>Tradição, cultura e muito sabor em cada prato. Do sertão ao litoral, uma explosão de aromas e cores.</p>
+        <button class="cta"><i class="fa-solid fa-pizza-slice"></i> Explore nossos pratos</button>
+      </div>
+      <div class="content-right">
+        <img src="images/hero.png" alt="Prato nordestino">
+      </div>
+    </div>
+  </section>
+
+  <!-- PRATOS -->
+  <section id="pratos">
+    <h3><i class="fa-solid fa-star"></i> Pratos Principais do Nordeste</h3>
+    <div class="card-list" id="cardapio">
+      <!-- Cards serão gerados via JS -->
+    </div>
+  </section>
+
+  <!-- MODAIS -->
+  <div id="signin-modal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="close-signin">&times;</span>
+      <h2>Entrar</h2>
+      <input type="text" placeholder="Usuário">
+      <input type="password" placeholder="Senha">
+      <button>Entrar</button>
+    </div>
+  </div>
+
+  <div id="signup-modal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="close-signup">&times;</span>
+      <h2>Cadastrar</h2>
+      <input type="text" placeholder="Nome">
+      <input type="email" placeholder="Email">
+      <input type="password" placeholder="Senha">
+      <button>Cadastrar</button>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script>
+    // Menu
+    const toggle = document.getElementById('menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    toggle.onclick = () => navLinks.classList.toggle('active');
+
+    // Partículas
+    particlesJS("particles-js", {
+      "particles": { "number": { "value": 80 }, "size": { "value": 4 }, "move": { "speed": 1.5 }, "opacity": { "value": 0.6 }, "color": { "value": "#ff0000" }, "line_linked": { "enable": false } }
+    });
+
+    // Gerar pratos
+    const pratos = [
+      "Baião de Dois","Carne de Sol com Macaxeira","Acarajé","Moqueca de Peixe","Sarapatel","Peixada Cearense","Dobradinha","Feijão de Corda","Tapioca Recheada","Cuscuz Nordestino","Canjica","Pamonha","Caldinho de Feijão","Mungunzá","Bolo de Rolo","Buchada de Bode","Caruru","Vatapá","Galinhada","Arrumadinho"
+    ];
+    const icons = ["fa-bowl-rice","fa-drumstick-bite","fa-cookie-bite","fa-fish","fa-bone","fa-bowl-food","fa-utensils","fa-pepper-hot","fa-bread-slice","fa-mug-hot"];
+
+    const cardapio = document.getElementById('cardapio');
+    for(let i=0; i<300; i++){
+      const prato = pratos[i % pratos.length];
+      const icon = icons[i % icons.length];
+      const card = document.createElement('div');
+      card.className = "card reveal";
+      card.innerHTML = `
+        <i class="fa-solid ${icon} food-icon"></i>
+        <h2>${prato} #${i+1}</h2>
+        <p>Uma versão especial desse prato nordestino inesquecível.</p>
+      `;
+      cardapio.appendChild(card);
+    }
+
+    // Fade-in dos cards
+    window.addEventListener("scroll", () => {
+      document.querySelectorAll(".reveal").forEach(card => {
+        const windowHeight = window.innerHeight;
+        const elementTop = card.getBoundingClientRect().top;
+        if(elementTop < windowHeight - 100) card.classList.add("active");
+      });
+    });
+
+    // Botão Explore
+    document.querySelector('.cta').addEventListener('click', () => {
+      document.getElementById('pratos').scrollIntoView({ behavior: 'smooth' });
+      document.querySelectorAll('.reveal').forEach(c => c.classList.add('active'));
+    });
+
+    // Modais
+    const signinBtn = document.getElementById('signin-btn');
+    const signupBtn = document.getElementById('signup-btn');
+    const signinModal = document.getElementById('signin-modal');
+    const signupModal = document.getElementById('signup-modal');
+    const closeSignin = document.getElementById('close-signin');
+    const closeSignup = document.getElementById('close-signup');
+
+    signinBtn.onclick = () => signinModal.style.display = 'block';
+    signupBtn.onclick = () => signupModal.style.display = 'block';
+    closeSignin.onclick = () => signinModal.style.display = 'none';
+    closeSignup.onclick = () => signupModal.style.display = 'none';
+    window.onclick = (e) => {
+      if(e.target === signinModal) signinModal.style.display = 'none';
+      if(e.target === signupModal) signupModal.style.display = 'none';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Dancing Script', cursive; color:#fff; overflow-x:hidden; position:relative; background:#000; }
+
+/* Fundo animado */
+.animated-bg { position: fixed; width:100%; height:100%; z-index:-3; background: linear-gradient(-45deg,#000,#330000,#000000,#000000,#330000); background-size: 400% 400%; animation: gradientBG 15s ease infinite; }
+@keyframes gradientBG { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+
+#particles-js { position: fixed; width:100%; height:100%; z-index:-2; }
+
+/* Navbar */
+.nav { display:flex; justify-content:space-between; align-items:center; padding:20px 40px; }
+.logo h1 { font-size:26px; color:#fff; }
+.logo i { color:#ff2525; }
+.nav-links { display:flex; list-style:none; }
+.nav-links li { margin-right:25px; }
+.nav-links li a { text-decoration:none; color:#fff; font-size:18px; transition:0.3s; }
+.nav-links li a:hover, .nav-links li a.active { color:#ff4444; }
+.auth-buttons button { padding:8px 18px; margin-left:10px; border-radius:20px; border:2px solid #ff0000; background:transparent; color:#ff0000; cursor:pointer; transition:0.3s; }
+.auth-buttons .signup { background:#ff0000; color:#000; }
+.auth-buttons button:hover { transform:scale(1.1); box-shadow:0 0 15px #ff0000; }
+.menu-toggle { display:none; font-size:30px; color:#fff; cursor:pointer; }
+
+/* Hero */
+.hero { padding:80px 40px; }
+.content { display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center; }
+.content-left h2 { font-size:46px; margin-bottom:20px; text-shadow: 0 0 10px #ff0000; }
+.content-left span { color:#ff4444; text-shadow: 0 0 10px #ff0000; }
+.content-left p { font-size:20px; margin-bottom:25px; }
+.content-left .cta { padding:15px 25px; background: linear-gradient(45deg,#ff0000,#ff5555); color:#000; border:none; border-radius:30px; font-size:18px; font-weight:bold; cursor:pointer; transition:0.4s; box-shadow:0 0 10px #ff0000; }
+.content-left .cta:hover { transform:scale(1.05); box-shadow:0 0 20px #ff4444,0 0 30px #ff0000; }
+.content-right img { width:100%; max-width:400px; animation: rotate 15s linear infinite; }
+@keyframes rotate { 0%{transform:rotate(0deg);}100%{transform:rotate(360deg);} }
+
+/* Cards */
+.card-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:30px; margin:40px; }
+.card { background: rgba(255,0,0,0.05); backdrop-filter: blur(5px); border-radius:20px; padding:25px; transform: translateY(30px); opacity:0; transition:0.6s ease-out; text-align:center; box-shadow:0 0 5px #ff0000; }
+.card.active { transform:translateY(0); opacity:1; }
+.card:hover { transform:translateY(-10px); background: rgba(255,0,0,0.1); box-shadow:0 0 20px #ff0000; }
+.food-icon { font-size:50px; margin-bottom:15px; color:#ff4444; text-shadow: 0 0 10px #ff0000; }
+.card h2 { font-size:22px; margin-bottom:10px; text-shadow:0 0 8px #ff0000; }
+.card p { font-size:16px; }
+
+/* Modais */
+.modal { display:none; position:fixed; z-index:10; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.8); }
+.modal-content { background:#0d0d0d; margin:10% auto; padding:20px; border-radius:15px; width:300px; text-align:center; position:relative; }
+.modal-content input { width:90%; padding:10px; margin:10px 0; border-radius:10px; border:none; }
+.modal-content button { padding:10px 20px; margin-top:10px; border-radius:10px; border:none; background:#ff0000; color:#000; cursor:pointer; }
+.modal-content .close { position:absolute; top:10px; right:20px; font-size:25px; cursor:pointer; color:#fff; }
+
+/* Responsivo */
+@media(max-width:768px){
+  .nav-links { position:absolute; top:70px; right:-100%; background: rgba(0,0,0,0.9); flex-direction:column; width:220px; padding:20px; transition:0.3s; }
+  .nav-links.active { right:0; }
+  .menu-toggle { display:block; }
+  .content { grid-template-columns:1fr; text-align:center; }
+  .content-right img { margin:0 auto; }
+}
